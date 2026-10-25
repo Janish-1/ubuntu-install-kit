@@ -27,6 +27,7 @@ ubuntu-install-kit
 │   ├── setup_hdd_mount.sh              # Sets up automatic HDD mounting
 │   └── system_metrics                  # System monitoring scripts
 ├── install_tools.sh                    # Main script to run all installation scripts
+├── install_languages.sh                # Installs languages and app-development prerequisites
 ├── uninstall_tools.sh                  # Main script to run all uninstallation scripts
 └── README.md                           # Documentation for the project
 ```
@@ -38,6 +39,21 @@ ubuntu-install-kit
 
 ## Usage
 
+### Languages and development tools
+
+Run `install_languages.sh` to install Python 3, Node.js (through nvm),
+Java/OpenJDK 17, PHP 8.4, Rust, Tauri build prerequisites, Flutter, and
+Android Studio. The PHP installer uses packages.sury.org on Ubuntu Resolute
+and the Ondřej PPA on Ubuntu Jammy/Noble. Each component checks whether its
+required tools or packages are already present before installing missing
+components. Snap is installed if needed for Flutter and Android Studio.
+
+`install_tools.sh` installs applications, developer tools (Jupyter, Gradle,
+and Composer), and databases. The language installer also installs MongoDB
+for local MERN development using the existing MongoDB installation script.
+That script configures the MongoDB 7.0 Jammy apt repository. React and Express
+are normally installed per Node.js project, not globally by this installer.
+
 ### Installation
 
 1. Open a terminal.
@@ -45,16 +61,42 @@ ubuntu-install-kit
    ```bash
    cd /path/to/ubuntu-install-kit
    ```
-3. Make the main installation script executable:
-   ```bash
-   chmod +x install_tools.sh
-   ```
-4. Run the installation script:
+3. Run the tools-and-applications installer:
    ```bash
    ./install_tools.sh
    ```
 
-This will execute all the individual installation scripts in sequence, ensuring that all tools are installed and up-to-date.
+To install only the programming languages and runtimes:
+```bash
+./install_languages.sh
+```
+
+After installation, open Android Studio and complete its first-run Android SDK
+setup. Then open a new terminal and run `flutter doctor` to check which
+additional Android components Flutter needs. Create Tauri projects using the
+project-local CLI rather than installing a global Tauri CLI.
+
+Note: `install_tools.sh` still references `scripts/install_vscode.sh`, which
+is currently missing and causes that installer to stop at the VS Code step.
+
+To run the critical setup scripts instead:
+```bash
+bash run_critical.sh
+```
+
+This runs `critical/run_first.sh`, `critical/install_system_monitor.sh`, and
+`critical/setup_hdd_mount.sh` in that order. The HDD setup script can modify
+`/etc/fstab` and mount a configured disk; review it before running.
+
+To reverse the HDD mount setup:
+```bash
+bash critical/reverse_hdd_mount.sh
+```
+
+After confirmation, this unmounts the configured mount point if it is mounted
+and removes the matching UUID entry from `/etc/fstab`, making a backup first.
+It does not delete files, remove the mount-point directory, or uninstall
+`ntfs-3g`.
 
 ### Uninstallation
 

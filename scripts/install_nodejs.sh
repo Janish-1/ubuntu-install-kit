@@ -1,28 +1,39 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 
-# ---- Install nvm ----
-if [ ! -d "$HOME/.nvm" ]; then
-  echo "📦 Installing nvm..."
-  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-  export NVM_DIR="$HOME/.nvm"
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
-else
-  echo "✅ nvm already installed."
-  export NVM_DIR="$HOME/.nvm"
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+if command -v node >/dev/null 2>&1; then
+  echo "✅ Node.js already installed: $(node --version)"
+  exit 0
 fi
 
-# ---- Install latest LTS Node.js ----
-echo "📦 Installing latest LTS Node.js..."
-nvm install --lts
-nvm alias default 'lts/*'
-nvm use default
+if ! command -v curl >/dev/null 2>&1; then
+  echo "📦 Installing curl, required to install nvm..."
+  sudo apt update
+  sudo apt install -y curl
+fi
 
-# ---- Ensure latest npm ----
-echo "📦 Updating npm to latest..."
-npm install -g npm@latest
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+if [ ! -s "$NVM_DIR/nvm.sh" ]; then
+  echo "📦 Installing nvm..."
+  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+fi
 
-echo "🎉 Installed Node.js $(node -v) and npm $(npm -v) via nvm."
+if [ ! -s "$NVM_DIR/nvm.sh" ]; then
+  echo "Error: nvm installation did not create $NVM_DIR/nvm.sh." >&2
+  exit 1
+fi
+
+# shellcheck disable=SC1091
+source "$NVM_DIR/nvm.sh"
+
+if nvm ls --no-colors | grep -Eq '^[[:space:]]*(->[[:space:]]*)?v[0-9]+\.'; then
+  echo "✅ A Node.js version is already installed through nvm."
+  nvm use node
+else
+  echo "📦 Installing the latest Node.js LTS..."
+  nvm install --lts
+  nvm alias default 'lts/*'
+  nvm use default
+fi
+
+echo "🎉 Node.js $(node --version) and npm $(npm --version) are ready."
