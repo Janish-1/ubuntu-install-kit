@@ -71,6 +71,20 @@ To install only the programming languages and runtimes:
 ./install_languages.sh
 ```
 
+To run the available application, language, and database installers in one
+ordered pass:
+```bash
+./install_all.sh
+```
+
+`install_all.sh` stops and reports the failed step rather than continuing after
+an error. It skips the hardware-specific HDD mount setup, FTP server
+configuration, and `install_xampp.sh`: the HDD script uses a fixed device and
+edits `/etc/fstab`, FTP configuration enables a network service, and the XAMPP
+script purges existing Apache/MySQL/PHP data and packages. Run those separately
+only after reviewing their effects. Android Studio's SDK setup may need to be
+completed interactively after the installer finishes.
+
 After installation, open Android Studio and complete its first-run Android SDK
 setup. Then open a new terminal and run `flutter doctor` to check which
 additional Android components Flutter needs. Create Tauri projects using the

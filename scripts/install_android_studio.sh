@@ -32,7 +32,7 @@ if [[ ! -d "$SDK_DIR" ]]; then
     echo ""
     echo "Android SDK not found at: $SDK_DIR"
     echo "Open Android Studio and complete its first-time SDK setup."
-    exit 1
+    exit 0
 fi
 
 echo "Using SDK: $SDK_DIR"
@@ -45,7 +45,7 @@ if [[ ! -x "$SDKMANAGER" ]]; then
     echo "sdkmanager not found."
     echo "Install Android SDK Command-line Tools (latest)"
     echo "through Android Studio > SDK Manager."
-    exit 1
+    exit 0
 fi
 
 # 4. Install essential SDK components
