@@ -14,6 +14,11 @@ fi
 
 echo "🚀 Installing MongoDB Compass (GUI)..."
 
+if command -v mongodb-compass >/dev/null 2>&1; then
+  echo "✅ MongoDB Compass is already installed."
+  exit 0
+fi
+
 # Update package list
 apt update -y
 

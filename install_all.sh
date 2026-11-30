@@ -60,6 +60,7 @@ run_step scripts/install_python.sh
 run_step scripts/install_nodejs.sh
 run_step scripts/install_java.sh
 run_step scripts/install_php84.sh
+run_step scripts/install_xampp.sh
 run_step scripts/install_rust.sh
 run_step scripts/install_tauri_prerequisites.sh
 run_step scripts/install_android_studio.sh
@@ -78,13 +79,15 @@ run_step scripts/create_freefilesync_shortcut.sh
 run_step scripts/install_jupyter.sh
 run_step scripts/install_gradle.sh
 run_step scripts/install_composer.sh
+run_step scripts/install_ffmpeg.sh
+run_step scripts/install_docker.sh
+run_step scripts/install_virtualization.sh
 run_step scripts/install_cpp_graphics.sh
 run_step scripts/install_inotifytools.sh
 
 # Databases before database clients.
 run_step scripts/install_mongodb.sh
 run_step scripts/install_compass.sh root
-run_step scripts/install_mysql.sh
 run_step scripts/install_postgresql.sh
 run_step scripts/install_redis.sh
 run_step scripts/install_sqlite.sh
@@ -101,4 +104,6 @@ run_step critical/install_system_monitor.sh
 echo
 echo "All selected installation steps completed."
 echo "Android Studio may still need its first-run SDK setup."
-echo "FTP setup, hardware-specific HDD mounting, and the destructive LAMP/XAMPP script were not run."
+echo "Start XAMPP manually with: sudo /opt/lampp/lampp start"
+echo "MariaDB is included with XAMPP; the separate MySQL server installer was skipped to avoid port conflicts."
+echo "FTP setup and hardware-specific HDD mounting were not run."

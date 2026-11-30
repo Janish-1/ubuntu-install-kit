@@ -78,12 +78,25 @@ ordered pass:
 ```
 
 `install_all.sh` stops and reports the failed step rather than continuing after
-an error. It skips the hardware-specific HDD mount setup, FTP server
-configuration, and `install_xampp.sh`: the HDD script uses a fixed device and
-edits `/etc/fstab`, FTP configuration enables a network service, and the XAMPP
-script purges existing Apache/MySQL/PHP data and packages. Run those separately
-only after reviewing their effects. Android Studio's SDK setup may need to be
-completed interactively after the installer finishes.
+an error. It installs official XAMPP under `/opt/lampp`, with the system PHP
+8.4 common development extensions (`bcmath`, `bz2`, `curl`, `gd`, `gmp`,
+`intl`, `mbstring`, `mysql`, `opcache`, `xml`, and `zip`) installed separately.
+XAMPP includes its own PHP and MariaDB; the separate MySQL server installer is
+skipped to avoid a database port conflict. Start XAMPP only when needed with
+`sudo /opt/lampp/lampp start`.
+XAMPP is intended for local development; secure it before exposing it to a network.
+
+The installer also installs Docker Engine with Compose and QEMU/KVM with
+virt-manager. Docker commands use `sudo` by default; membership in the Docker
+group grants root-equivalent privileges. VM acceleration requires CPU
+virtualization enabled in firmware, and new `kvm`/`libvirt` group membership
+requires logging out and back in. Published Docker ports may bypass UFW rules.
+Android Studio's SDK setup may need to be completed interactively after the
+installer finishes.
+
+The hardware-specific HDD setup and FTP server configuration are not run
+automatically. The HDD setup uses a fixed device and edits `/etc/fstab`;
+the FTP setup enables a network service. Review those scripts before running.
 
 After installation, open Android Studio and complete its first-run Android SDK
 setup. Then open a new terminal and run `flutter doctor` to check which
@@ -101,6 +114,14 @@ bash run_critical.sh
 This runs `critical/run_first.sh`, `critical/install_system_monitor.sh`, and
 `critical/setup_hdd_mount.sh` in that order. The HDD setup script can modify
 `/etc/fstab` and mount a configured disk; review it before running.
+
+For a one-time interactive mount that does not change `/etc/fstab`, run:
+```bash
+bash fix_mounting_hdd.sh
+```
+
+It lists detected partitions, lets you choose a mount folder, and uses Ubuntu's
+`ntfs3` driver for NTFS disks, with `ntfs-3g` as a fallback if already installed.
 
 To reverse the HDD mount setup:
 ```bash

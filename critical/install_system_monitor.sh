@@ -9,11 +9,11 @@ echo "📊 Installing System Monitor for Ubuntu Top Bar..."
 
 # Install required packages
 echo "📦 Installing required packages..."
-sudo apt update
-sudo apt install -y gnome-shell-extension-manager gnome-tweaks
-
-# Install system monitor extension dependencies
-sudo apt install -y gir1.2-gtop-2.0 gir1.2-nm-1.0 gir1.2-clutter-1.0
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/../scripts/lib/apt_helpers.sh"
+apt_install_missing_packages \
+    gnome-shell-extension-manager gnome-tweaks \
+    gir1.2-gtop-2.0 gir1.2-nm-1.0 gir1.2-clutter-1.0 lm-sensors
 
 # Create system metrics scripts directory
 METRICS_DIR="$HOME/.local/bin/system-metrics"
@@ -102,9 +102,8 @@ EOF
 # Make all scripts executable
 chmod +x "$METRICS_DIR"/*.sh
 
-# Install lm-sensors for temperature monitoring
-echo "🌡️ Installing temperature sensors..."
-sudo apt install -y lm-sensors
+# Configure lm-sensors for temperature monitoring
+echo "🌡️ Configuring temperature sensors..."
 sudo sensors-detect --auto
 
 echo "🔧 Setting up GNOME extension..."

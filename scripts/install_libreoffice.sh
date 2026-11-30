@@ -13,6 +13,10 @@ else
 fi
 
 echo "🔤 Installing extra fonts..."
-sudo apt install -y fonts-dejavu fonts-liberation fonts-noto fonts-freefont-ttf ttf-mscorefonts-installer fonts-roboto
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/lib/apt_helpers.sh"
+apt_install_missing_packages \
+    fonts-dejavu fonts-liberation fonts-noto fonts-freefont-ttf \
+    ttf-mscorefonts-installer fonts-roboto
 
 echo "✅ Fonts installed successfully."
