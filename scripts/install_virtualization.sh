@@ -10,7 +10,7 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/lib/apt_helpers.sh"
 
 apt_install_missing_packages \
-    qemu-kvm libvirt-daemon-system libvirt-clients \
+    qemu-system-x86 libvirt-daemon-system libvirt-clients \
     virt-manager bridge-utils virtinst
 
 if systemctl list-unit-files libvirtd.service --no-legend |

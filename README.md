@@ -77,6 +77,17 @@ ordered pass:
 ./install_all.sh
 ```
 
+Run the read-only install checks with:
+
+```bash
+bash tests/run_tests.sh
+```
+
+To interactively enable/start installed services, use
+`bash tests/enable_services.sh`; it lists installed service units and asks for
+one confirmation before enabling and starting them.
+See [tests/README.md](tests/README.md) for details.
+
 `install_all.sh` stops and reports the failed step rather than continuing after
 an error. It installs official XAMPP under `/opt/lampp`, with the system PHP
 8.4 common development extensions (`bcmath`, `bz2`, `curl`, `gd`, `gmp`,
@@ -102,6 +113,9 @@ After installation, open Android Studio and complete its first-run Android SDK
 setup. Then open a new terminal and run `flutter doctor` to check which
 additional Android components Flutter needs. Create Tauri projects using the
 project-local CLI rather than installing a global Tauri CLI.
+
+For service status and manual startup instructions for XAMPP, Jupyter, Docker,
+databases, and virtualization, see [RUNNING_SERVICES.md](RUNNING_SERVICES.md).
 
 Note: `install_tools.sh` still references `scripts/install_vscode.sh`, which
 is currently missing and causes that installer to stop at the VS Code step.
