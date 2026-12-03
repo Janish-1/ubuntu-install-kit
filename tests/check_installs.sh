@@ -143,6 +143,19 @@ check_command "Flutter SDK" flutter
 check_command "Git" git
 check_commands "Python tools" python3 pip3
 check_run "Python 3 smoke test" python3 -c 'import sys; assert sys.version_info >= (3, 0)'
+check_command "Python 3.13 interpreter" python3.13
+check_run "Python 3.13 version smoke test" \
+    python3.13 -c 'import sys; assert sys.version_info[:2] == (3, 13)'
+if command -v python3.13 >/dev/null 2>&1; then
+    python313_venv="$(mktemp -d)"
+    if python3.13 -m venv "$python313_venv/env" >/dev/null 2>&1 &&
+        "$python313_venv/env/bin/python" -m pip --version >/dev/null 2>&1; then
+        pass "Python 3.13 venv and pip smoke test"
+    else
+        fail "Python 3.13 venv or pip is not working"
+    fi
+    rm -rf -- "$python313_venv"
+fi
 
 NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 if ! command -v node >/dev/null 2>&1 && [[ -s "$NVM_DIR/nvm.sh" ]]; then

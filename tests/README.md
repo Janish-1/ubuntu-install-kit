@@ -7,10 +7,11 @@ bash tests/run_tests.sh
 ```
 
 The runner invokes `check_installs.sh`, which verifies commands, package
-presence, relevant systemd state, and small local smoke tests. It does not
-install, start, stop, or enable anything. Desktop applications are checked for
-launchers rather than opened. Services that are deliberately stopped are
-reported as failed service checks.
+presence, relevant systemd state, and small local smoke tests, including
+Python 3.13 and its virtual-environment support. It does not install, start,
+stop, or enable anything. Desktop applications are checked for launchers
+rather than opened. Services that are deliberately stopped are reported as
+failed service checks.
 
 To enable and start all supported, installed systemd services:
 

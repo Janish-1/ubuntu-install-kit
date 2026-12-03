@@ -56,6 +56,7 @@ else
 fi
 
 run_step scripts/install_git.sh
+# Installs Ubuntu's default Python alongside the explicit Python 3.13 runtime.
 run_step scripts/install_python.sh
 run_step scripts/install_nodejs.sh
 run_step scripts/install_java.sh

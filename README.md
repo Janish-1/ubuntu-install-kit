@@ -41,12 +41,18 @@ ubuntu-install-kit
 
 ### Languages and development tools
 
-Run `install_languages.sh` to install Python 3, Node.js (through nvm),
+Run `install_languages.sh` to install Ubuntu's default Python alongside
+Python 3.13, Node.js (through nvm),
 Java/OpenJDK 17, PHP 8.4, Rust, Tauri build prerequisites, Flutter, and
 Android Studio. The PHP installer uses packages.sury.org on Ubuntu Resolute
 and the Ondřej PPA on Ubuntu Jammy/Noble. Each component checks whether its
 required tools or packages are already present before installing missing
-components. Snap is installed if needed for Flutter and Android Studio.
+components. Python 3.13 is available explicitly as `python3.13`; the installer
+does not replace Ubuntu's default `python3`. Create project environments with
+`python3.13 -m venv .venv`. On Ubuntu releases where the configured apt
+repositories do not provide Python 3.13, the installer uses the Deadsnakes PPA
+for supported Ubuntu releases. Snap is installed if needed for Flutter and
+Android Studio.
 
 `install_tools.sh` installs applications, developer tools (Jupyter, Gradle,
 and Composer), and databases. The language installer also installs MongoDB

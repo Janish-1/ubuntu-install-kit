@@ -6,7 +6,7 @@ cd "$SCRIPT_DIR"
 
 echo "Installing programming languages and runtimes..."
 
-echo "🐍 Installing Python 3..."
+echo "🐍 Installing Ubuntu's default Python and Python 3.13..."
 bash scripts/install_python.sh
 
 echo "🟢 Installing Node.js..."
